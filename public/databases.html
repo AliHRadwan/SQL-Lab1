@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDBMS - Show databases</title>
+    <style>
+        .data {
+            margin: 50px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav style="background-color: #eee; padding: 10px; text-align: center;">
+        <a href="/index.html" style="margin: 0 15px;">Login</a>
+        <a href="/create-database.html" style="margin: 0 15px;">Create Database</a>
+        <a href="/create-user.html" style="margin: 0 15px;">Create User</a>
+        <a href="/create-table.html" style="margin: 0 15px;">Create Table</a>
+    </nav>
+
+    <div class="data">
+        <h3>Databases List</h3>
+        <ul id="databasesList"></ul>
+
+        <br><br>
+        <h3>Users List</h3>
+        <ul id="usersList"></ul>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const databasesList = document.getElementById("databasesList");
+            const usersList = document.getElementById("usersList");
+
+            async function getData() {
+                try {
+                    const res = await fetch("/databases");
+                    const { databases, users } = await res.json();
+
+                    databases.forEach(elem => {
+                        databasesList.innerHTML += `<li>${elem.Database}</li>`;
+                    });
+
+                    users.forEach(elem => {
+                        usersList.innerHTML += `<li>${elem.User}</li>`;
+                    });
+
+                } catch (err) {
+                    console.log("Failed to fetch the database", err)
+                }
+            }
+
+            getData();
+        });
+    </script>
+</body>
+
+</html>
